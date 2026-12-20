@@ -5,6 +5,9 @@ using namespace std;
 
 class KhachThue;
 
+int nhapSoNguyenAnToan(const string &loiNhac);
+double nhapSoThucKhongAm(const string &loiNhac);
+
 //phuongtien
 
 class PhuongTien {
@@ -48,6 +51,9 @@ public:
         trangThai = tt;
     }
 
+    bool capNhatTrangThaiChoThue(bool muonChoThue);
+    double tinhTienThueTheoNgay(int soNgay) const;
+
     virtual void hienThi() const {
         cout << "Ma xe: " << maXe << endl;
         cout << "Ten xe: " << tenXe << endl;
@@ -70,6 +76,7 @@ public:
         : PhuongTien(ma, ten, coc) {
         giaNgay = gia;
     }
+    void capNhatGiaNgayTuBanPhim();
 };
 
 // o to
@@ -133,3 +140,56 @@ public:
     }
 };
 
+//ham rieng, kiem tra du lieu
+
+int nhapSoNguyenAnToan(const string &loiNhac) {
+    int giaTri;
+    while (true) {
+        cout << loiNhac;
+        if (cin >> giaTri) {
+            cin.ignore(10000, '\n');
+            return giaTri;
+        }
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Du lieu khong hop le, vui long nhap lai.\n";
+    }
+}
+
+double nhapSoThucKhongAm(const string &loiNhac) {
+    double giaTri;
+    while (true) {
+        cout << loiNhac;
+        if (cin >> giaTri && giaTri >= 0) {
+            cin.ignore(10000, '\n');
+            return giaTri;
+        }
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Gia tri khong hop le (>= 0), vui long nhap lai.\n";
+    }
+}
+
+bool PhuongTien::capNhatTrangThaiChoThue(bool muonChoThue) {
+    if (muonChoThue && trangThai) {
+        return false;
+    }
+    if (!muonChoThue && !trangThai) {
+        return false;
+    }
+    trangThai = muonChoThue;
+    return true;
+}
+
+double PhuongTien::tinhTienThueTheoNgay(int soNgay) const {
+    if (soNgay <= 0) {
+        return 0.0;
+    }
+    return giaThueNgay() * soNgay;
+}
+
+void XeCoDongCo::capNhatGiaNgayTuBanPhim() {
+    giaNgay = nhapSoThucKhongAm("Nhap gia thue/ngay moi: ");
+}
+
+// main
